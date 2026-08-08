@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mega Chicken — Sentiment &amp; Brand Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Grain / spice-dust overlay -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Progress rail -->
+<div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+<!-- NAV -->
+<nav class="tocnav" id="tocnav">
+  <div class="tocnav__mark">MC</div>
+  <button class="tocnav__toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+  <ol class="tocnav__list" id="navList">
+    <li><a href="#cover" data-label="Cover">Cover</a></li>
+    <li><a href="#summary" data-label="Exec Summary">Executive Summary</a></li>
+    <li><a href="#methodology" data-label="Methodology">Methodology</a></li>
+    <li><a href="#sentiment" data-label="Sentiment">Sentiment Analysis</a></li>
+    <li><a href="#emotion" data-label="Emotion">Emotion Analysis</a></li>
+    <li><a href="#brand" data-label="Brand">Brand Analysis</a></li>
+    <li><a href="#ner" data-label="NER">Named Entities</a></li>
+    <li><a href="#pos" data-label="POS">POS Analysis</a></li>
+    <li><a href="#stats" data-label="Stats">Statistical Summary</a></li>
+    <li><a href="#narrative" data-label="Narrative">Narrative Summary</a></li>
+    <li><a href="#recommendations" data-label="Recs">Recommendations</a></li>
+    <li><a href="#conclusion" data-label="Conclusion">Conclusion</a></li>
+    <li><a href="#appendix" data-label="Appendix">Appendix</a></li>
+  </ol>
+</nav>
+
+<main>
+
+  <!-- COVER -->
+  <section id="cover" class="cover">
+    <div class="cover__spotlight" id="coverSpotlight" aria-hidden="true"></div>
+    <div class="cover__embers" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="cover__stamp">CONFIDENTIAL</div>
+    <div class="cover__inner">
+      <p class="cover__eyebrow">Corporate Social Listening &amp; Brand Intelligence Study</p>
+      <h1 class="cover__title">Mega<span>Chicken</span></h1>
+      <p class="cover__subtitle">Sentiment &amp; Brand Analysis Report</p>
+      <p class="cover__location">Ajah, Lagos, Nigeria</p>
+
+      <div class="cover__gauge-row">
+        <div class="gauge" data-gauge="62" data-color="gold">
+          <svg viewBox="0 0 160 160"><circle class="gauge__track" cx="80" cy="80" r="70"/><circle class="gauge__fill" cx="80" cy="80" r="70"/></svg>
+          <div class="gauge__value"><span class="num">0</span><small>/100</small></div>
+          <div class="gauge__label">Satisfaction</div>
+        </div>
+        <div class="gauge gauge--lg" data-gauge="37" data-color="green">
+          <svg viewBox="0 0 160 160"><circle class="gauge__track" cx="80" cy="80" r="70"/><circle class="gauge__fill" cx="80" cy="80" r="70"/></svg>
+          <div class="gauge__value"><span class="num">0</span><small>%</small></div>
+          <div class="gauge__label">Positive Share</div>
+        </div>
+        <div class="gauge" data-gauge="68" data-color="rust">
+          <svg viewBox="0 0 160 160"><circle class="gauge__track" cx="80" cy="80" r="70"/><circle class="gauge__fill" cx="80" cy="80" r="70"/></svg>
+          <div class="gauge__value"><span class="num">0</span><small>/100</small></div>
+          <div class="gauge__label">Reputation</div>
+        </div>
+      </div>
+
+      <p class="cover__meta">103 comments analyzed &middot; TikTok, YouTube, Facebook &amp; Instagram &middot; Report date July 17, 2026</p>
+      <p class="cover__author">Prepared by Nnekwelugo Chijioke Emmanuel &middot; Turing Tech Class Project</p>
+      <div class="cover__scroll">Scroll to explore ↓</div>
+    </div>
+  </section>
+
+  <!-- EXECUTIVE SUMMARY -->
+  <section id="summary" class="section">
+    <p class="section__eyebrow">01 — Overview</p>
+    <h2 class="section__title">Executive Summary</h2>
+    <div class="prose">
+      <p>This report presents a comprehensive sentiment, emotion, and brand analysis of Mega Chicken, a prominent fast-food and eatery brand in Lagos, Nigeria, based on 103 customer comments collected across four social platforms: TikTok, YouTube, Facebook, and Instagram.</p>
+      <p>The analysis finds that Mega Chicken enjoys a fundamentally positive and loyal brand following, anchored by strong affection for its Jollof Rice, Fried Rice, Yamarita, Chicken Pie, and pastry offerings. Numerous customers describe the brand in superlative terms — "the best," "top 2/3," "no eatery beats Mega Chicken" — and the brand benefits from an active, defensive fan base that pushes back against competitors and critics alike.</p>
+      <p>However, the data also surfaces a material and recurring set of quality-control and experience concerns — most notably around the Burger product line (described as dry, small, and overpriced), isolated but serious food-safety complaints, inconsistent Jollof spice levels, facility upkeep issues, and a near-total absence of a clear digital ordering and delivery channel.</p>
+      <p>Strategically, Mega Chicken is well positioned to convert its passionate core following into sustained market leadership — provided it addresses product consistency, formalizes an online ordering/delivery presence, and modernizes its physical environment and complaint-resolution process.</p>
+    </div>
+    <div class="statrow" data-reveal>
+      <div class="statrow__item"><span class="statrow__num">37%</span><span class="statrow__label">Positive</span></div>
+      <div class="statrow__item"><span class="statrow__num">32%</span><span class="statrow__label">Negative</span></div>
+      <div class="statrow__item"><span class="statrow__num">31%</span><span class="statrow__label">Neutral</span></div>
+      <div class="statrow__item"><span class="statrow__num">62/100</span><span class="statrow__label">Satisfaction Score</span></div>
+      <div class="statrow__item"><span class="statrow__num">68/100</span><span class="statrow__label">Reputation Score</span></div>
+    </div>
+  </section>
+
+  <!-- METHODOLOGY -->
+  <section id="methodology" class="section">
+    <p class="section__eyebrow">02 — Approach</p>
+    <h2 class="section__title">Methodology</h2>
+    <div class="grid2">
+      <div class="card" data-reveal>
+        <h3>Data Source</h3>
+        <p>The dataset consists of 103 publicly posted customer comments referencing Mega Chicken, harvested from four social platforms: TikTok (25), YouTube (26), Facebook (25), and Instagram (28, after accounting for threaded replies). Comments include first-level posts, replies within comment threads, and brand/creator responses.</p>
+      </div>
+      <div class="card" data-reveal>
+        <h3>Analytical Approach</h3>
+        <ul>
+          <li><strong>Sentiment Classification</strong> — manually reviewed and classified as Positive, Negative, or Neutral, accounting for Nigerian Pidgin English, sarcasm, colloquialisms, and emoji-based cues.</li>
+          <li><strong>Emotion Analysis</strong> — tagged with a primary emotion based on tone, word choice, and emoji signals.</li>
+          <li><strong>Named Entity Recognition</strong> — food items, locations, competitor brands, and staff/service references extracted and tallied.</li>
+          <li><strong>Parts-of-Speech Analysis</strong> — frequent nouns, adjectives, and verbs catalogued.</li>
+          <li><strong>Thematic Clustering</strong> — recurring themes grouped to quantify common conversation topics.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout" data-reveal>
+      <strong>Limitations —</strong> This is a qualitative social-listening sample rather than a statistically representative survey. Nigerian Pidgin, sarcasm, and abbreviated slang introduce some interpretive judgment, and social comments skew toward more emotionally expressive users. Findings should be read as directional brand intelligence rather than a scientific market study.
+    </div>
+  </section>
+
+  <!-- SENTIMENT -->
+  <section id="sentiment" class="section">
+    <p class="section__eyebrow">03 — Polarity</p>
+    <h2 class="section__title">Sentiment Analysis</h2>
+    <p class="section__lede">Across all 103 comments analyzed, sentiment is fairly evenly distributed, with a modest positive tilt — a signal of a brand that is well-loved but facing real, vocal friction points.</p>
+
+    <div class="grid2 grid2--charts">
+      <div class="chartbox" data-reveal>
+        <h4>Overall Sentiment Distribution <span>(n = 103)</span></h4>
+        <canvas id="sentimentDonut"></canvas>
+      </div>
+      <div class="chartbox" data-reveal>
+        <h4>Platform-wise Sentiment Comparison</h4>
+        <canvas id="platformBar"></canvas>
+      </div>
+    </div>
+
+    <div class="tablewrap" data-reveal>
+      <table>
+        <thead><tr><th>Platform</th><th>Positive</th><th>Negative</th><th>Neutral</th><th>Total</th><th>% Positive</th></tr></thead>
+        <tbody>
+          <tr><td>TikTok</td><td>11</td><td>10</td><td>4</td><td>25</td><td>44%</td></tr>
+          <tr><td>YouTube</td><td>11</td><td>6</td><td>8</td><td>25</td><td>44%</td></tr>
+          <tr><td>Facebook</td><td>8</td><td>6</td><td>11</td><td>25</td><td>32%</td></tr>
+          <tr><td>Instagram</td><td>8</td><td>11</td><td>9</td><td>28</td><td>29%</td></tr>
+          <tr class="tablewrap__total"><td>Overall</td><td>38</td><td>33</td><td>32</td><td>103</td><td>37%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose prose--tight">
+      <ul>
+        <li>TikTok and YouTube show the strongest positive tilt, driven by food-taste praise and brand-loyalty declarations.</li>
+        <li>Instagram carries the highest negative share, concentrated almost entirely in one viral thread about burger quality.</li>
+        <li>Facebook has the highest neutral share, largely composed of location/ordering inquiries rather than opinions.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- EMOTION -->
+  <section id="emotion" class="section">
+    <p class="section__eyebrow">04 — Beneath the Polarity</p>
+    <h2 class="section__title">Emotion Analysis</h2>
+    <p class="section__lede">Trust/Loyalty and Frustration are the two most frequently expressed emotions — evidence of a brand that inspires strong attachment while simultaneously generating real irritation over specific, fixable issues.</p>
+
+    <div class="chartbox chartbox--wide" data-reveal>
+      <canvas id="emotionBar"></canvas>
+    </div>
+
+    <div class="tablewrap" data-reveal>
+      <table>
+        <thead><tr><th>Emotion</th><th>Comments</th><th>Representative Trigger</th></tr></thead>
+        <tbody>
+          <tr><td>Trust / Loyalty</td><td>15</td><td>"No eatery beats Mega Chicken" / "still the best fast food"</td></tr>
+          <tr><td>Frustration</td><td>15</td><td>Overly spicy jollof; dry, overpriced burger</td></tr>
+          <tr><td>Satisfaction</td><td>12</td><td>Praise for jollof, yamarita, meat pie, pastries</td></tr>
+          <tr><td>Anger</td><td>10</td><td>"Sue them", "poor quality control", "they must be stupid"</td></tr>
+          <tr><td>Disappointment</td><td>10</td><td>Spoiled chicken; reduced portion; broken lift; brand switching</td></tr>
+          <tr><td>Happiness / Excitement</td><td>8</td><td>Excitement about visiting; addiction to menu items</td></tr>
+          <tr><td>Disgust</td><td>6</td><td>"Feel like throwing up", "Immortal Burger" joke</td></tr>
+          <tr><td>Surprise</td><td>5</td><td>Shocked emoji reactions to claims/complaints</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- BRAND ANALYSIS -->
+  <section id="brand" class="section">
+    <p class="section__eyebrow">05 — Perception</p>
+    <h2 class="section__title">Brand Analysis</h2>
+
+    <div class="prose">
+      <h3>Overall Public Perception</h3>
+      <p>Mega Chicken is perceived as a leading, well-recognized fast-food/eatery brand in the Lagos market, frequently invoked as a benchmark ("top 2," "top 3") against unnamed competitors. Perception is polarized around specific product lines: the Jollof Rice, Yamarita, Chicken Pie, and pastry range enjoy near-unanimous praise, while the Burger line is a consistent, high-visibility liability.</p>
+    </div>
+
+    <div class="swot">
+      <div class="swot__card swot__card--good" data-reveal>
+        <h4>Strengths</h4>
+        <ul>
+          <li>Signature taste identity — Jollof Rice repeatedly called the standout item, alongside Fried Rice and Yamarita.</li>
+          <li>Product variety spanning everyday meals to celebration cakes.</li>
+          <li>Passionate, defensive fan base that proactively rebuts critics.</li>
+          <li>Multi-location footprint (e.g. Ikota, Festac) supporting recall.</li>
+        </ul>
+      </div>
+      <div class="swot__card swot__card--bad" data-reveal>
+        <h4>Weaknesses</h4>
+        <ul>
+          <li>Inconsistent quality control, including a reported spoiled-chicken incident.</li>
+          <li>Burger line reputation risk — "horrible," "dry," overpriced.</li>
+          <li>Facility/aesthetic upkeep — non-functioning lift, dated interior.</li>
+          <li>Weak digital presence — unanswered ordering/delivery questions.</li>
+          <li>Perceived price-to-value gap versus a named competitor.</li>
+        </ul>
+      </div>
+      <div class="swot__card swot__card--warn" data-reveal>
+        <h4>Customer Pain Points</h4>
+        <ul>
+          <li>Burger quality, size, and price.</li>
+          <li>Uncertainty around online ordering and delivery.</li>
+          <li>Isolated but reputation-sensitive food-safety incidents.</li>
+          <li>Facility maintenance and interior aesthetics.</li>
+          <li>Inconsistent Jollof spice levels between batches.</li>
+          <li>Public complaint handling versus direct escalation.</li>
+        </ul>
+      </div>
+      <div class="swot__card swot__card--star" data-reveal>
+        <h4>Areas of Exceptional Performance</h4>
+        <ul>
+          <li>Jollof Rice — the clearest signature strength and most-cited "number one" item.</li>
+          <li>Yamarita, Chicken Pie, and Meat Pie — described as "addicted" and "perfect."</li>
+          <li>Pastries and celebration cakes — praised quality, active purchase interest.</li>
+          <li>Overall brand equity — unprompted "best in Lagos" endorsements across all platforms.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- NER -->
+  <section id="ner" class="section">
+    <p class="section__eyebrow">06 — Entity Extraction</p>
+    <h2 class="section__title">Named Entity Recognition</h2>
+    <p class="section__lede">Entity extraction across the comment corpus highlights which menu items, locations, and competitors dominate the conversation.</p>
+
+    <div class="chartbox chartbox--wide" data-reveal>
+      <canvas id="nerBar"></canvas>
+    </div>
+
+    <div class="tablewrap" data-reveal>
+      <table>
+        <thead><tr><th>Category</th><th>Entities Identified</th></tr></thead>
+        <tbody>
+          <tr><td>Food Items</td><td>Jollof Rice, Fried Rice, Yamarita, Chicken Pie, Meat Pie, Burger, Cheese Burger, Beans, Pastries, Cake, Egusi Soup</td></tr>
+          <tr><td>Locations</td><td>Ikota (Lagos), Festac, Lagos (general), Yaba (competitor reference)</td></tr>
+          <tr><td>Competitors</td><td>Sweet Sensation, Chicken Republic, Tank and Tummy, Jollofy</td></tr>
+          <tr><td>Staff / Service</td><td>"The server" (portion-size incident), "the management" (delivery/complaint queries)</td></tr>
+          <tr><td>Products/Services</td><td>Online ordering, home delivery, cake board/custom cakes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- POS -->
+  <section id="pos" class="section">
+    <p class="section__eyebrow">07 — Vocabulary</p>
+    <h2 class="section__title">Parts-of-Speech Analysis</h2>
+    <p class="section__lede">Analyzing the descriptive vocabulary customers use provides insight into how the brand is talked about in everyday language.</p>
+
+    <div class="grid2 grid2--charts">
+      <div class="chartbox" data-reveal>
+        <h4>Distribution of Key Descriptive Vocabulary</h4>
+        <canvas id="posPie"></canvas>
+      </div>
+      <div class="wordlists">
+        <div class="wordlist" data-reveal><h4>Most Common Nouns</h4><p>chicken, jollof, burger, food, place, price, location, chicken pie, yamarita, management</p></div>
+        <div class="wordlist" data-reveal><h4>Most Common Adjectives</h4><p>best, spicy, expensive, dry, rotten, good, amazing, horrible, top, favorite, perfect, bad</p></div>
+        <div class="wordlist" data-reveal><h4>Most Common Verbs</h4><p>love, eat, buy, order, taste, sue, complain, enjoy, miss, deliver</p></div>
+      </div>
+    </div>
+
+    <div class="prose prose--tight">
+      <ul>
+        <li><strong>Superlatives of praise:</strong> "the best," "top 2/3," "perfect," "amazing," "favorite."</li>
+        <li><strong>Superlatives of criticism:</strong> "worst," "horrible," "trash," "stupid."</li>
+        <li><strong>Sensory/quality descriptors:</strong> "spicy," "smoky," "dry," "rotten," "fresh."</li>
+        <li><strong>Value descriptors:</strong> "expensive," "affordable," "worth it," "price."</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="stats" class="section">
+    <p class="section__eyebrow">08 — Dashboard</p>
+    <h2 class="section__title">Statistical Summary</h2>
+
+    <div class="dashboard" data-reveal>
+      <div class="gauge" data-gauge="62" data-color="gold">
+        <svg viewBox="0 0 160 160"><circle class="gauge__track" cx="80" cy="80" r="70"/><circle class="gauge__fill" cx="80" cy="80" r="70"/></svg>
+        <div class="gauge__value"><span class="num">0</span><small>/100</small></div>
+        <div class="gauge__label">Customer Satisfaction</div>
+      </div>
+      <div class="gauge" data-gauge="68" data-color="rust">
+        <svg viewBox="0 0 160 160"><circle class="gauge__track" cx="80" cy="80" r="70"/><circle class="gauge__fill" cx="80" cy="80" r="70"/></svg>
+        <div class="gauge__value"><span class="num">0</span><small>/100</small></div>
+        <div class="gauge__label">Brand Reputation</div>
+      </div>
+      <div class="gauge" data-gauge="37" data-color="green">
+        <svg viewBox="0 0 160 160"><circle class="gauge__track" cx="80" cy="80" r="70"/><circle class="gauge__fill" cx="80" cy="80" r="70"/></svg>
+        <div class="gauge__value"><span class="num">0</span><small>%</small></div>
+        <div class="gauge__label">Positive Sentiment Share</div>
+      </div>
+      <div class="dash-mini">
+        <div><span class="num-count" data-count="103">0</span><small>Comments Analyzed</small></div>
+        <div><span class="num-count" data-count="4">0</span><small>Platforms Monitored</small></div>
+        <div><span class="num-count" data-count="10">0</span><small>Recurring Themes</small></div>
+      </div>
+    </div>
+
+    <div class="chartbox chartbox--wide" data-reveal>
+      <h4>Top 10 Recurring Themes <span>(approx. mentions)</span></h4>
+      <canvas id="themesBar"></canvas>
+    </div>
+
+    <div class="tag-row" data-reveal>
+      <span class="section__label">Top 10 Keywords</span>
+      <div class="tags">
+        <span>Jollof</span><span>Burger</span><span>Chicken</span><span>Best</span><span>Spicy</span><span>Expensive/Price</span><span>Location</span><span>Delivery</span><span>Quality</span><span>Pie</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- NARRATIVE -->
+  <section id="narrative" class="section">
+    <p class="section__eyebrow">09 — Non-Statistical Summary</p>
+    <h2 class="section__title">Narrative Summary</h2>
+    <div class="prose">
+      <p>Mega Chicken is a beloved but imperfect brand. Customers are proud to call it their favorite, defend it publicly, and return repeatedly for specific signature dishes — yet a consistent minority of vocal customers surface product-quality and service gaps that, left unaddressed, risk compounding into reputational damage, particularly around the Burger line and digital accessibility.</p>
+    </div>
+    <div class="grid2">
+      <div class="card" data-reveal>
+        <h3>Key Findings</h3>
+        <ul>
+          <li>Jollof Rice is the brand's single strongest asset and most defensible differentiator.</li>
+          <li>The Burger line is a disproportionate source of negative sentiment relative to conversation share.</li>
+          <li>Customers frequently ask about online ordering/delivery with no confident in-thread answer.</li>
+          <li>A small number of serious complaints carry outsized reputational risk if unresolved publicly.</li>
+          <li>Brand loyalty is strong enough that fans defend Mega Chicken unprompted.</li>
+        </ul>
+      </div>
+      <div class="card" data-reveal>
+        <h3>Major Customer Concerns</h3>
+        <ul>
+          <li>Food safety and freshness consistency.</li>
+          <li>Burger size, dryness, and price-to-value.</li>
+          <li>Unclear delivery/online ordering options.</li>
+          <li>Facility maintenance (lift) and outdated interior aesthetics.</li>
+          <li>Complaint handling and public accountability.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card card--accent" data-reveal>
+        <h3>Positive Highlights</h3>
+        <ul>
+          <li>Overwhelming praise for Jollof Rice, Fried Rice, and Yamarita.</li>
+          <li>Strong emotional attachment — "addicted," "favorite place," "miss it so much."</li>
+          <li>Active brand advocacy defending Mega Chicken against competitors.</li>
+          <li>Recognition as a top-tier eatery option in Lagos.</li>
+        </ul>
+      </div>
+      <div class="card card--accent" data-reveal>
+        <h3>Opportunities for Improvement</h3>
+        <ul>
+          <li>Standardize burger preparation and reassess pricing versus competitors.</li>
+          <li>Launch and clearly communicate an official online ordering/delivery channel.</li>
+          <li>Invest in facility upkeep and a modernized interior refresh.</li>
+          <li>Formalize a visible, responsive complaint-resolution process.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECOMMENDATIONS -->
+  <section id="recommendations" class="section">
+    <p class="section__eyebrow">10 — Action Plan</p>
+    <h2 class="section__title">Strategic Recommendations</h2>
+
+    <div class="accordion" id="accordion">
+      <div class="acc-item" data-reveal>
+        <button class="acc-head">Customer Experience <span>+</span></button>
+        <div class="acc-body">
+          <ul>
+            <li>Institute a formal quality-assurance checkpoint for perishable items at every location, with visible food-safety standards.</li>
+            <li>Refresh and standardize the Burger line recipe/preparation across all outlets; consider a limited-time relaunch campaign once fixed.</li>
+            <li>Repair and maintain facility infrastructure (e.g. lifts) and refresh interior design to match a premium brand positioning.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc-item" data-reveal>
+        <button class="acc-head">Marketing <span>+</span></button>
+        <div class="acc-body">
+          <ul>
+            <li>Lean into Jollof Rice as the brand's hero product — it is the most-loved, most-defended item in the data.</li>
+            <li>Use authentic customer superlatives as social proof in advertising, with permission.</li>
+            <li>Run a transparency campaign addressing quality-control improvements directly, turning a weakness into a trust-building narrative.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc-item" data-reveal>
+        <button class="acc-head">Brand Positioning <span>+</span></button>
+        <div class="acc-body">
+          <ul>
+            <li>Position Mega Chicken as Lagos's authentic, home-style Nigerian comfort-food leader rather than competing head-on with Western-style burger chains.</li>
+            <li>Consider deprioritizing or reinventing the Burger line if it cannot be brought to a competitive standard.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc-item" data-reveal>
+        <button class="acc-head">Social Media Strategy <span>+</span></button>
+        <div class="acc-body">
+          <ul>
+            <li>Assign dedicated community management to respond promptly to recurring questions rather than leaving them unanswered.</li>
+            <li>Create a public, transparent complaint-resolution protocol and reference it directly when issues surface.</li>
+            <li>Monitor Instagram and TikTok closely — both showed the fastest-spreading, highest-engagement complaint threads.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc-item" data-reveal>
+        <button class="acc-head">Product &amp; Service Improvements <span>+</span></button>
+        <div class="acc-body">
+          <ul>
+            <li>Introduce standardized spice-level options for Jollof Rice.</li>
+            <li>Expand and formally market the pastry/cake line, which shows strong latent demand.</li>
+            <li>Launch a branded delivery/ordering app or partner with established Nigerian delivery platforms.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc-item" data-reveal>
+        <button class="acc-head">Expansion Opportunities <span>+</span></button>
+        <div class="acc-body">
+          <ul>
+            <li>Prioritize expansion in areas with existing fan loyalty (e.g. Festac) to reinforce demand.</li>
+            <li>Explore packaged/retail versions of best-selling items to extend brand reach beyond physical locations.</li>
+            <li>Evaluate a premium sub-brand or flagship "experience store" concept to address aesthetic criticism.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCLUSION -->
+  <section id="conclusion" class="section section--conclusion">
+    <p class="section__eyebrow">11 — Closing</p>
+    <h2 class="section__title">Conclusion</h2>
+    <div class="prose prose--lg">
+      <p>Mega Chicken holds a strong, emotionally resonant position in the Lagos fast-food market, anchored by widely loved signature dishes and a vocal, loyal customer base. The brand's primary risk is not a lack of affection but a consistency gap — most visibly in its Burger line, digital ordering presence, and facility upkeep.</p>
+      <p>Addressing these specific, well-documented friction points, while continuing to invest in the Jollof Rice and comfort-food identity that customers already celebrate, offers a clear and achievable path to strengthening both customer satisfaction and overall brand reputation.</p>
+    </div>
+  </section>
+
+  <!-- APPENDIX -->
+  <section id="appendix" class="section">
+    <p class="section__eyebrow">12 — Reference</p>
+    <h2 class="section__title">Appendix</h2>
+
+    <div class="grid2">
+      <div class="card" data-reveal>
+        <h3>A. Scoring Methodology</h3>
+        <p><strong>Customer Satisfaction Score (62/100)</strong> reflects a weighted blend of sentiment polarity, emotion intensity, and the proportion of unresolved service inquiries.</p>
+        <p><strong>Brand Reputation Score (68/100)</strong> reflects unprompted positive brand mentions, competitive comparisons, and the volume/severity of public reputational risks, weighted against the strength of organic advocacy.</p>
+      </div>
+      <div class="card" data-reveal>
+        <h3>B. Platforms &amp; Sample Sizes</h3>
+        <table class="mini-table">
+          <tr><td>TikTok</td><td>25</td></tr>
+          <tr><td>YouTube</td><td>26</td></tr>
+          <tr><td>Facebook</td><td>25</td></tr>
+          <tr><td>Instagram</td><td>28</td></tr>
+          <tr class="mini-table__total"><td>Total</td><td>104</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="callout" data-reveal>
+      <strong>C. Disclaimer —</strong> This report is based on a qualitative review of publicly available social media comments as supplied by Mega Chicken. It is intended for internal strategic use and does not constitute a scientifically representative market survey. All figures are directional estimates derived from manual comment classification.
+    </div>
+
+
+
+    <footer class="footer">
+      <p>Mega Chicken — Sentiment &amp; Brand Analysis · Confidential · Turing Tech Class Project · Report date July 17, 2026</p>
+    </footer>
+  </section>
+
+</main>
+
+<button id="toTop" class="to-top" aria-label="Back to top">↑</button>
+<script src="index.js"></script>
+</body>
+</html>
