@@ -1,4 +1,4 @@
-# 🍗 Mega Chicken — Sentiment & Brand Analysis Report
+#  Mega Chicken — Sentiment & Brand Analysis Report
 
 An interactive, single-scroll web report that turns a 19-page PDF brand-intelligence study into a living dashboard — animated score gauges, live charts, a collapsible recommendations panel, and scroll-driven reveals, built with plain HTML, CSS, and JavaScript.
 
@@ -47,7 +47,7 @@ mega-chicken-report/
 Clone the repo and open the file directly — this is a static, dependency-free page:
 
 ```bash
-git clone https://github.com/cjnnekwelugo/mega-chicken-report.git
+git clone https://github.com/Cj-Nnekwelugo/mega-chicken-report.git
 cd mega-chicken-report
 open index.html   # or just double-click it
 ```
@@ -79,10 +79,10 @@ This report was built as a Turing Tech class project — the original analysis (
 
 ## 👤 Author
 
-**Nnekwelugo Chijioke Emmanuel (CJ)** — *Cjesco*
+**Nnekwelugo Chijioke Emmanuel 
 Aspiring full-stack developer & AI enthusiast
 
-- GitHub: [@cjnnekwelugo](https://github.com/cjnnekwelugo)
+- GitHub: [@Cj-Nnekwelugo](https://github.com/Cj-Nnekwelugo)
 
 ## 📄 License
 
